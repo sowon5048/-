@@ -8,6 +8,10 @@
 
 <style>
 
+/* =================================
+   전체 디자인
+================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -20,14 +24,14 @@ body {
 }
 
 main {
-    max-width: 1050px;
+    max-width: 1100px;
     margin: auto;
     padding: 20px;
 }
 
 header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .brand {
@@ -76,13 +80,14 @@ button {
 }
 
 button:disabled {
-    opacity: .4;
+    opacity: .45;
     cursor: default;
 }
 
 input {
     background: #F9FBFF;
     border: 1px solid #B8C3DF;
+    font-size: 16px;
 }
 
 label {
@@ -108,11 +113,13 @@ label {
 .message {
     color: #BD382F;
     font-weight: 700;
-    min-height: 20px;
+    min-height: 22px;
 }
 
 
-/* 메인 화면 */
+/* =================================
+   메인 화면
+================================= */
 
 .modes {
     display: grid;
@@ -169,7 +176,9 @@ label {
 }
 
 
-/* 대기실 */
+/* =================================
+   대기실
+================================= */
 
 #lobby {
     text-align: center;
@@ -203,7 +212,9 @@ label {
 }
 
 
-/* 참가자 표시 */
+/* =================================
+   참가자 카드
+================================= */
 
 .players {
     display: flex;
@@ -240,17 +251,30 @@ label {
     font-weight: 900;
 }
 
+.playerScore {
+    font-size: 27px;
+    font-weight: 900;
+    color: #254AC4;
+    margin: 5px 0;
+}
+
+.player.dead .playerScore {
+    color: #888888;
+}
+
 .playerStatus {
     font-size: 12px;
     margin-top: 5px;
 }
 
 
-/* 타이머 */
+/* =================================
+   제한 시간
+================================= */
 
 #timer {
     text-align: center;
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 900;
     color: #254AC4;
 }
@@ -269,7 +293,9 @@ label {
 }
 
 
-/* 게임 진행 화면 */
+/* =================================
+   게임 진행 화면
+================================= */
 
 #game {
     text-align: center;
@@ -279,8 +305,8 @@ label {
     border: 2px solid #254AC4;
     background: #F9FBFF;
     border-radius: 16px;
-    padding: 28px 12px;
-    margin: 20px 0;
+    padding: 25px 12px;
+    margin: 20px 0 12px;
 }
 
 #currentWord {
@@ -318,7 +344,7 @@ label {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    max-height: 180px;
+    max-height: 150px;
     overflow: auto;
 }
 
@@ -330,45 +356,126 @@ label {
 }
 
 
-/* 결과 화면 */
+/* =================================
+   획득 점수
+================================= */
+
+#gainBox {
+    background: #F2F8ED;
+    border: 1px solid #B5D6A8;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+#gainScore {
+    color: #419843;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+#gainDetail {
+    color: #52644A;
+    font-size: 13px;
+}
+
+#firstRound {
+    display: inline-block;
+    background: #FFF0B0;
+    color: #805B00;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* =================================
+   최종 결과 화면
+================================= */
 
 #result {
     text-align: center;
 }
 
-.trophy {
-    font-size: 85px;
-}
-
-#winner {
-    color: #254AC4;
-    font-size: 50px;
-    font-weight: 900;
+.resultGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
 .resultBox {
     background: #FFF0B0;
     border: 2px solid #E5B942;
     border-radius: 16px;
-    padding: 25px;
-    margin-bottom: 15px;
+    padding: 25px 10px;
+}
+
+.highScoreBox {
+    background: #EDF1FF;
+    border-color: #254AC4;
+}
+
+.resultIcon {
+    font-size: 48px;
+}
+
+.resultName {
+    color: #254AC4;
+    font-size: 30px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+#highestScore {
+    color: #254AC4;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    padding: 13px 6px;
+    border-bottom: 1px solid #EEEEEE;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+th {
+    color: #667085;
+}
+
+.winnerRow {
+    background: #FFF8DA;
+    font-weight: 800;
 }
 
 
-/* 휴대폰 화면 대응 */
+/* =================================
+   휴대폰 화면
+================================= */
 
 @media(max-width: 600px) {
 
     main {
-        padding: 12px;
+        padding: 10px;
     }
 
     section {
-        padding: 15px;
+        padding: 14px;
     }
 
     .brand {
         font-size: 22px;
+    }
+
+    header {
+        margin-bottom: 12px;
     }
 
     .modes {
@@ -384,7 +491,7 @@ label {
     }
 
     .modeIcon {
-        font-size: 24px;
+        font-size: 23px;
     }
 
     .mode button {
@@ -393,11 +500,27 @@ label {
     }
 
     .playerName {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .playerIcon {
+        font-size: 20px;
+    }
+
+    .playerScore {
         font-size: 21px;
+    }
+
+    .playerStatus {
+        font-size: 11px;
+    }
+
+    .resultName {
+        font-size: 22px;
+    }
+
+    .resultBox {
+        padding: 15px 6px;
     }
 
 }
@@ -423,7 +546,9 @@ label {
 </header>
 
 
-<!-- 메인 화면 -->
+<!-- =================================
+     메인 화면
+================================== -->
 
 <div id="home">
 
@@ -435,9 +560,13 @@ label {
 
             <div class="mode">
 
-                <div class="modeIcon">👤👤</div>
+                <div class="modeIcon">
+                    👤👤
+                </div>
 
-                <div class="modeTitle">2인용</div>
+                <div class="modeTitle">
+                    2인용
+                </div>
 
                 <button onclick="create(2)">
                     방 만들기
@@ -447,9 +576,13 @@ label {
 
             <div class="mode">
 
-                <div class="modeIcon">👥👤</div>
+                <div class="modeIcon">
+                    👥👤
+                </div>
 
-                <div class="modeTitle">3인용</div>
+                <div class="modeTitle">
+                    3인용
+                </div>
 
                 <button onclick="create(3)">
                     방 만들기
@@ -459,9 +592,13 @@ label {
 
             <div class="mode">
 
-                <div class="modeIcon">👥👥</div>
+                <div class="modeIcon">
+                    👥👥
+                </div>
 
-                <div class="modeTitle">4인용</div>
+                <div class="modeTitle">
+                    4인용
+                </div>
 
                 <button onclick="create(4)">
                     방 만들기
@@ -472,10 +609,11 @@ label {
         </div>
 
         <p class="muted">
-            운영용 노트북에서 게임방을 만들어 주세요.
+            운영용 노트북에서 방을 만들어 주세요.
         </p>
 
     </section>
+
 
     <section id="joinPanel">
 
@@ -492,6 +630,7 @@ label {
                 maxlength="4"
                 inputmode="numeric"
                 placeholder="방 번호 4자리"
+                autocomplete="off"
                 required
             >
 
@@ -503,6 +642,7 @@ label {
                 id="nameInput"
                 maxlength="12"
                 placeholder="닉네임 입력"
+                autocomplete="off"
                 required
             >
 
@@ -512,28 +652,36 @@ label {
 
         </form>
 
+        <p id="homeMessage" class="message"></p>
+
     </section>
+
 
     <section>
 
         <h2>게임 방법</h2>
 
         <div class="example">
-
             사과 → 과자 → 자동차
-
         </div>
 
         <p>• 첫 제한 시간은 10초입니다.</p>
 
         <p>
-            • 단어 5개마다 제한 시간이
-            1초씩 줄어듭니다.
+            • 유효 단어 5개마다 1초씩 감소합니다.
         </p>
 
         <p>
-            • 첫 바퀴에는 한방 단어를
-            사용할 수 없습니다.
+            • 첫 바퀴에는 한방 단어가 금지됩니다.
+        </p>
+
+        <p>
+            • 긴 단어를 빠르게 입력할수록
+            높은 점수를 획득합니다.
+        </p>
+
+        <p>
+            • 시간 초과 시 탈락합니다.
         </p>
 
         <p>
@@ -542,16 +690,18 @@ label {
 
     </section>
 
-    <p id="homeMessage" class="message"></p>
-
 </div>
 
 
-<!-- 참가자 대기실 -->
+<!-- =================================
+     참가 대기실
+================================== -->
 
 <section id="lobby" hidden>
 
-    <h2 id="lobbyTitle">게임 대기실</h2>
+    <h2 id="lobbyTitle">
+        게임 대기실
+    </h2>
 
     <div class="roomBox">
 
@@ -575,11 +725,20 @@ label {
         게임 시작
     </button>
 
-    <button id="closeButton"
-        class="danger" hidden>
-
+    <button
+        id="closeButton"
+        class="danger"
+        hidden
+    >
         게임방 종료
+    </button>
 
+    <button
+        id="leaveButton"
+        class="secondary"
+        hidden
+    >
+        대기실 나가기
     </button>
 
     <p class="muted">
@@ -592,7 +751,9 @@ label {
 </section>
 
 
-<!-- 게임 진행 화면 -->
+<!-- =================================
+     게임 진행 화면
+================================== -->
 
 <section id="game" hidden>
 
@@ -609,9 +770,7 @@ label {
     </div>
 
     <div class="meter">
-
         <div id="fill"></div>
-
     </div>
 
     <div class="wordBox">
@@ -626,7 +785,30 @@ label {
 
         <p id="wordHint"></p>
 
+        <div id="firstRound">
+            첫 바퀴 · 한방 단어 금지
+        </div>
+
     </div>
+
+
+    <!-- 획득 점수 -->
+
+    <div id="gainBox" hidden>
+
+        <div id="gainPlayer"></div>
+
+        <div id="gainScore">
+            +0점
+        </div>
+
+        <div id="gainDetail">
+        </div>
+
+    </div>
+
+
+    <!-- 단어 입력 -->
 
     <form id="wordForm" hidden>
 
@@ -634,14 +816,16 @@ label {
             id="wordInput"
             placeholder="단어 입력"
             autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
             maxlength="30"
         >
 
-        <button id="submitButton"
-            type="submit">
-
+        <button
+            id="submitButton"
+            type="submit"
+        >
             제출
-
         </button>
 
     </form>
@@ -656,31 +840,82 @@ label {
 
     <div class="history" id="history"></div>
 
-    <button id="stopButton"
-        class="danger" hidden>
-
+    <button
+        id="stopButton"
+        class="danger"
+        hidden
+    >
         게임 종료
-
     </button>
 
 </section>
 
 
-<!-- 최종 결과 화면 -->
+<!-- =================================
+     최종 결과 화면
+================================== -->
 
 <section id="result" hidden>
 
-    <div class="resultBox">
+    <h2>게임 종료!</h2>
 
-        <div class="trophy">🏆</div>
+    <div class="resultGrid">
 
-        <p>최종 승리자</p>
+        <div class="resultBox">
 
-        <div id="winner"></div>
+            <div class="resultIcon">
+                🏆
+            </div>
 
-        <h2>승리!</h2>
+            <p>최종 생존자</p>
+
+            <div
+                id="winner"
+                class="resultName"
+            ></div>
+
+            <strong>최종 승리!</strong>
+
+        </div>
+
+        <div class="resultBox highScoreBox">
+
+            <div class="resultIcon">
+                ⚡
+            </div>
+
+            <p>최고 득점자</p>
+
+            <div
+                id="highScorers"
+                class="resultName"
+            ></div>
+
+            <div id="highestScore"></div>
+
+        </div>
 
     </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>참가자</th>
+
+                <th>최종 점수</th>
+
+                <th>결과</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="resultTable"></tbody>
+
+    </table>
 
     <p id="totalWords"></p>
 
@@ -694,6 +929,10 @@ label {
 
 
 <script>
+
+/* =================================
+   기본 변수
+================================= */
 
 const $ = id =>
     document.getElementById(id);
@@ -710,20 +949,26 @@ let polling = false;
 
 let offset = 0;
 
-let previousTurn = '';
+let previousTurn = -1;
 
 let generation = 0;
 
+const SESSION_KEY = 'CODE_WORD_GAME';
 
-// 화면 변경
+
+/* =================================
+   화면 변경
+================================= */
 
 function show(id) {
 
     for (const page of [
+
         'home',
         'lobby',
         'game',
         'result'
+
     ]) {
 
         $(page).hidden = page !== id;
@@ -733,7 +978,9 @@ function show(id) {
 }
 
 
-// 서버 호출
+/* =================================
+   서버 호출
+================================= */
 
 function api(name, ...args) {
 
@@ -752,7 +999,103 @@ function api(name, ...args) {
 }
 
 
-// 게임방 생성
+/* =================================
+   접속 정보 저장 및 복구
+================================= */
+
+function saveSession() {
+
+    try {
+
+        sessionStorage.setItem(
+
+            SESSION_KEY,
+
+            JSON.stringify({
+                code: roomCode,
+                token: token
+            })
+
+        );
+
+    } catch (e) {}
+
+}
+
+
+function clearSession() {
+
+    try {
+
+        sessionStorage.removeItem(
+            SESSION_KEY
+        );
+
+    } catch (e) {}
+
+}
+
+
+async function restoreSession() {
+
+    let saved;
+
+    try {
+
+        saved = JSON.parse(
+
+            sessionStorage.getItem(
+                SESSION_KEY
+            ) || 'null'
+
+        );
+
+    } catch (e) {
+
+        return;
+
+    }
+
+    if (!saved) return;
+
+    busy = true;
+
+    try {
+
+        roomCode = saved.code;
+
+        token = saved.token;
+
+        const data = await api(
+
+            'getRoom',
+
+            roomCode,
+
+            token
+
+        );
+
+        generation++;
+
+        applyRoom(data);
+
+    } catch (e) {
+
+        reset();
+
+    } finally {
+
+        busy = false;
+
+    }
+
+}
+
+
+/* =================================
+   게임방 생성
+================================= */
 
 async function create(count) {
 
@@ -765,14 +1108,18 @@ async function create(count) {
 
     try {
 
-        const data =
-            await api('createRoom', count);
+        const data = await api(
+            'createRoom',
+            count
+        );
 
         token = data.token;
 
         roomCode = data.room.code;
 
         generation++;
+
+        saveSession();
 
         applyRoom(data.room);
 
@@ -790,7 +1137,9 @@ async function create(count) {
 }
 
 
-// 게임방 참가
+/* =================================
+   게임방 참가
+================================= */
 
 $('joinForm').onsubmit = async e => {
 
@@ -799,6 +1148,9 @@ $('joinForm').onsubmit = async e => {
     if (busy) return;
 
     busy = true;
+
+    $('homeMessage').textContent =
+        '게임방 접속 중...';
 
     try {
 
@@ -818,6 +1170,8 @@ $('joinForm').onsubmit = async e => {
 
         generation++;
 
+        saveSession();
+
         applyRoom(data.room);
 
     } catch (e) {
@@ -834,17 +1188,30 @@ $('joinForm').onsubmit = async e => {
 };
 
 
-// 운영자 게임 시작
+/* =================================
+   운영자 게임 시작
+================================= */
 
 $('startButton').onclick = async () => {
 
-    if (busy || polling) return;
+    if (busy) return;
 
     busy = true;
 
     $('startButton').disabled = true;
 
+    $('lobbyMessage').textContent =
+        '게임 시작 중...';
+
     try {
+
+        while (polling) {
+
+            await new Promise(
+                r => setTimeout(r, 30)
+            );
+
+        }
 
         applyRoom(
 
@@ -865,22 +1232,27 @@ $('startButton').onclick = async () => {
 
         busy = false;
 
-        $('startButton').disabled =
-            !room ||
-            room.players.length !== room.maxPlayers;
+        if (room && room.status === 'waiting') {
+
+            renderLobby();
+
+        }
 
     }
 
 };
 
 
-// 서버 데이터 화면에 적용
+/* =================================
+   서버 데이터 화면 반영
+================================= */
 
 function applyRoom(data) {
 
     room = data;
 
-    offset = data.serverTime - Date.now();
+    offset =
+        data.serverTime - Date.now();
 
     if (room.status === 'waiting') {
 
@@ -898,25 +1270,20 @@ function applyRoom(data) {
 
         show('result');
 
-        $('winner').textContent =
-            room.winner;
-
-        $('totalWords').textContent =
-
-            '총 ' + room.count +
-            '개의 단어가 입력되었습니다.';
+        renderResult();
 
     }
 
 }
 
 
-// 대기실 화면
+/* =================================
+   대기실 화면
+================================= */
 
 function renderLobby() {
 
     $('lobbyTitle').textContent =
-
         room.maxPlayers + '인용 대기실';
 
     $('roomCode').textContent =
@@ -938,16 +1305,16 @@ function renderLobby() {
 
     for (let i = 0; i < room.maxPlayers; i++) {
 
-        const player = room.players[i];
+        const p = room.players[i];
 
         const el =
             document.createElement('div');
 
         el.className = 'lobbyPlayer';
 
-        el.textContent = player
+        el.textContent = p
 
-            ? '✅ ' + player.name + ' · 접속 완료'
+            ? '✅ ' + p.name + ' · 접속 완료'
 
             : '👤 참가자 접속 대기 중';
 
@@ -959,6 +1326,8 @@ function renderLobby() {
 
     $('closeButton').hidden = !room.isHost;
 
+    $('leaveButton').hidden = room.isHost;
+
     $('startButton').disabled =
 
         busy ||
@@ -968,17 +1337,24 @@ function renderLobby() {
 }
 
 
-// 게임 화면
+/* =================================
+   게임 화면
+================================= */
 
 function renderGame() {
 
     $('gameRoom').textContent =
 
         '방 번호 ' + room.code +
+
         ' · ' + room.maxPlayers + '인용';
 
     const activePlayer =
         room.players[room.turn];
+
+    const me = room.players.find(
+        p => p.id === room.myId
+    );
 
     const myTurn =
 
@@ -986,17 +1362,9 @@ function renderGame() {
 
         activePlayer.alive;
 
-    const me = room.players.find(
-
-        p => p.id === room.myId
-
-    );
-
-    const turnKey =
-        activePlayer.id + ':' + room.count;
-
     const changed =
-        turnKey !== previousTurn;
+        room.turnId !== previousTurn;
+
 
     // 참가자 카드
 
@@ -1034,6 +1402,14 @@ function renderGame() {
 
         name.textContent = p.name;
 
+        const score =
+            document.createElement('div');
+
+        score.className = 'playerScore';
+
+        score.textContent =
+            p.score.toLocaleString() + '점';
+
         const status =
             document.createElement('div');
 
@@ -1051,13 +1427,19 @@ function renderGame() {
 
                     : '대기 중';
 
-        card.append(icon, name, status);
+        card.append(
+            icon,
+            name,
+            score,
+            status
+        );
 
         $('players').appendChild(card);
 
     });
 
-    // 현재 차례 표시
+
+    // 현재 차례 안내
 
     $('turnText').textContent =
 
@@ -1075,7 +1457,8 @@ function renderGame() {
 
                     : activePlayer.name + '님의 차례';
 
-    // 현재 단어의 마지막 글자 강조
+
+    // 현재 단어 표시
 
     const word = room.currentWord;
 
@@ -1095,16 +1478,69 @@ function renderGame() {
 
     $('currentWord').append(prefix, end);
 
+
+    // 두음법칙 안내
+
     $('wordHint').textContent =
 
-        "'" + word.slice(-1) +
+        room.allowedLetters
 
-        "'로 시작하는 단어를 입력하세요.";
+            .map(c => "'" + c + "'")
 
-    // 입력창 표시
+            .join(' 또는 ') +
+
+        '로 시작하는 단어를 입력하세요.';
+
+
+    // 첫 바퀴 안내
+
+    $('firstRound').textContent =
+
+        room.firstRound
+
+            ? '첫 바퀴 · 한방 단어 금지'
+
+            : '한방 단어 허용';
+
+    $('firstRound').style.background =
+
+        room.firstRound
+
+            ? '#FFF0B0'
+
+            : '#E3F3D9';
+
+
+    // 획득 점수 표시
+
+    $('gainBox').hidden = !room.lastGain;
+
+    if (room.lastGain) {
+
+        const g = room.lastGain;
+
+        $('gainPlayer').textContent =
+
+            g.player + ' · ' + g.word;
+
+        $('gainScore').textContent =
+
+            '+' + g.total + '점';
+
+        $('gainDetail').textContent =
+
+            '기본 점수 ' + g.base +
+
+            '점 + 시간 보너스 ' +
+
+            g.bonus + '점';
+
+    }
+
+
+    // 자신의 차례에만 입력
 
     $('wordForm').hidden =
-
         room.isHost || !myTurn;
 
     $('wordInput').disabled = !myTurn;
@@ -1125,9 +1561,10 @@ function renderGame() {
 
     }
 
-    previousTurn = turnKey;
+    previousTurn = room.turnId;
 
-    // 사용한 단어 기록
+
+    // 사용한 단어 표시
 
     $('history').replaceChildren();
 
@@ -1151,19 +1588,9 @@ function renderGame() {
 
         '제한 시간 ' + room.duration +
 
-        '초 · 입력 단어 ' + room.count +
+        '초 · 유효 단어 ' + room.count +
 
-        '개 · ' +
-
-        (
-
-            room.count < room.maxPlayers
-
-                ? '한방 단어 금지'
-
-                : '한방 단어 허용'
-
-        );
+        '개';
 
     $('stopButton').hidden = !room.isHost;
 
@@ -1172,7 +1599,9 @@ function renderGame() {
 }
 
 
-// 단어 제출
+/* =================================
+   단어 제출
+================================= */
 
 $('wordForm').onsubmit = async e => {
 
@@ -1181,14 +1610,19 @@ $('wordForm').onsubmit = async e => {
     if (busy || !room) return;
 
     if (
+
         room.status !== 'playing' ||
+
         room.players[room.turn].id !== room.myId
+
     ) return;
 
     const word =
         $('wordInput').value.trim();
 
     if (!word) return;
+
+    const submittedTurn = room.turnId;
 
     busy = true;
 
@@ -1199,13 +1633,28 @@ $('wordForm').onsubmit = async e => {
 
     try {
 
-        // 진행 중이던 상태 조회 완료 후 제출
-
         while (polling) {
 
             await new Promise(
-                resolve => setTimeout(resolve, 50)
+                r => setTimeout(r, 30)
             );
+
+        }
+
+        if (
+
+            !room ||
+
+            room.status !== 'playing' ||
+
+            room.turnId !== submittedTurn
+
+        ) {
+
+            $('gameMessage').textContent =
+                '이미 차례가 변경되었습니다.';
+
+            return;
 
         }
 
@@ -1217,7 +1666,9 @@ $('wordForm').onsubmit = async e => {
 
             token,
 
-            word
+            word,
+
+            submittedTurn
 
         );
 
@@ -1250,7 +1701,33 @@ $('wordForm').onsubmit = async e => {
 };
 
 
-// 남은 시간 표시
+/* =================================
+   한글 입력 중 Enter 오작동 방지
+================================= */
+
+$('wordInput').addEventListener(
+
+    'keydown',
+
+    e => {
+
+        if (
+            e.key === 'Enter' &&
+            (e.isComposing || e.keyCode === 229)
+        ) {
+
+            e.preventDefault();
+
+        }
+
+    }
+
+);
+
+
+/* =================================
+   시간 게이지
+================================= */
 
 function renderTimer() {
 
@@ -1277,8 +1754,11 @@ function renderTimer() {
     $('fill').style.width =
 
         Math.min(
+
             100,
+
             left / room.duration * 100
+
         ) + '%';
 
     $('fill').style.background =
@@ -1296,7 +1776,78 @@ function renderTimer() {
 }
 
 
-// 게임 상태 반복 조회
+/* =================================
+   최종 결과 화면
+================================= */
+
+function renderResult() {
+
+    $('winner').textContent =
+        room.winner;
+
+    $('highScorers').textContent =
+        room.highScorers.join(', ');
+
+    $('highestScore').textContent =
+
+        room.maxScore.toLocaleString() +
+
+        '점';
+
+    $('totalWords').textContent =
+
+        '총 ' + room.count +
+
+        '개의 유효 단어가 입력되었습니다.';
+
+    $('resultTable').replaceChildren();
+
+    const sorted = [...room.players].sort(
+
+        (a, b) => b.score - a.score
+
+    );
+
+    for (const p of sorted) {
+
+        const tr =
+            document.createElement('tr');
+
+        if (p.alive) {
+
+            tr.className = 'winnerRow';
+
+        }
+
+        for (const v of [
+
+            p.name,
+
+            p.score.toLocaleString() + '점',
+
+            p.alive ? '최종 승리' : '탈락'
+
+        ]) {
+
+            const td =
+                document.createElement('td');
+
+            td.textContent = v;
+
+            tr.appendChild(td);
+
+        }
+
+        $('resultTable').appendChild(tr);
+
+    }
+
+}
+
+
+/* =================================
+   게임 상태 반복 조회
+================================= */
 
 async function poll() {
 
@@ -1332,7 +1883,9 @@ async function poll() {
 
         );
 
-        if (generation === currentGeneration) {
+        if (
+            generation === currentGeneration
+        ) {
 
             applyRoom(data);
 
@@ -1340,7 +1893,9 @@ async function poll() {
 
     } catch (e) {
 
-        if (generation !== currentGeneration) return;
+        if (
+            generation !== currentGeneration
+        ) return;
 
         if (
 
@@ -1353,15 +1908,17 @@ async function poll() {
             reset();
 
             $('homeMessage').textContent =
-                '운영자가 게임방을 종료했습니다.';
+                '게임방이 종료되었습니다.';
 
         } else {
 
-            const target = room.status === 'waiting'
+            const target =
 
-                ? 'lobbyMessage'
+                room.status === 'waiting'
 
-                : 'gameMessage';
+                    ? 'lobbyMessage'
+
+                    : 'gameMessage';
 
             $(target).textContent =
 
@@ -1378,7 +1935,9 @@ async function poll() {
 }
 
 
-// 메인 화면 복귀
+/* =================================
+   메인 화면 복귀
+================================= */
 
 function reset() {
 
@@ -1390,7 +1949,9 @@ function reset() {
 
     room = null;
 
-    previousTurn = '';
+    previousTurn = -1;
+
+    clearSession();
 
     $('joinForm').reset();
 
@@ -1407,7 +1968,9 @@ function reset() {
 }
 
 
-// 게임방 종료
+/* =================================
+   게임방 종료
+================================= */
 
 async function close() {
 
@@ -1451,7 +2014,12 @@ $('closeButton').onclick = close;
 
 $('stopButton').onclick = close;
 
-$('homeButton').onclick = async () => {
+
+/* =================================
+   대기실 나가기
+================================= */
+
+$('leaveButton').onclick = async () => {
 
     if (busy) return;
 
@@ -1459,19 +2027,15 @@ $('homeButton').onclick = async () => {
 
     try {
 
-        if (room && room.isHost) {
+        await api(
 
-            await api(
+            'leaveRoom',
 
-                'closeRoom',
+            roomCode,
 
-                roomCode,
+            token
 
-                token
-
-            );
-
-        }
+        );
 
         reset();
 
@@ -1488,14 +2052,45 @@ $('homeButton').onclick = async () => {
 };
 
 
-// 1.2초마다 서버 상태 확인
+/* =================================
+   결과 화면에서 복귀
+================================= */
+
+$('homeButton').onclick = async () => {
+
+    if (busy) return;
+
+    busy = true;
+
+    try {
+
+        // 결과가 다른 기기에 표시될 수 있도록
+        // 즉시 방을 삭제하지 않음
+
+        reset();
+
+    } finally {
+
+        busy = false;
+
+    }
+
+};
+
+
+// 1.2초마다 게임 상태 확인
 
 setInterval(poll, 1200);
 
 
-// 50ms마다 화면 타이머 갱신
+// 50ms마다 타이머 갱신
 
 setInterval(renderTimer, 50);
+
+
+// 새로고침 후 접속 복원
+
+restoreSession();
 
 </script>
 
